@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Pa🎂</title>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom, #ffd6e0, #fff);
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+.container {
+  margin-top: 40px;
+}
+
+.item {
+  font-size: 70px;
+  cursor: pointer;
+  margin: 20px;
+  transition: transform 0.2s;
+}
+
+.item:hover {
+  transform: scale(1.2);
+}
+
+#message {
+  font-size: 22px;
+  margin-top: 20px;
+  display: none;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 40px;
+  animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-120vh); }
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+#cake {
+  font-size: 80px;
+  margin-top: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Happy Birthday, Dad! 🎉</h1>
+
+<div id="cake">🎂</div>
+
+<div class="container">
+  <div id="gift" class="item">🎁</div>
+  <div id="balloon" class="item">🎈</div>
+</div>
+
+<div id="message">
+  🎂 Happy Birthday, Pa! 🎂 <br><br>
+  Daghang salamat sa tanan nimong sakripisyo ug paghigugma kanako.<br>
+  Bisan usahay dili ko kaingon pirmi, pero dako kaayo kog pasalamat nga ikaw akong papa.<br>
+  Ikaw akong kusog ug inspirasyon sa tanan nakong ginabuhat.<br><br>
+  Nanghinaut ko nga malipayon ka karong adlawa ug matag adlaw sa imong kinabuhi.<br>
+  Amping pirmi, Pa, ug hinaut nga hatagan pa ka ug taas nga kinabuhi ug maayong panglawas.<br><br>
+  I love you, Pa 💕
+</div>
+
+<!-- Royalty-free happy tune -->
+<audio id="song" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9bdf38.mp3?filename=happy-birthday-112194.mp3"></audio>
+
+<canvas id="confetti"></canvas>
+
+<script>
+let giftClicks = 0;
+let balloonClicks = 0;
+
+const gift = document.getElementById("gift");
+const balloon = document.getElementById("balloon");
+const message = document.getElementById("message");
+const song = document.getElementById("song");
+
+// Gift logic
+gift.addEventListener("click", () => {
+  giftClicks++;
+  if (giftClicks === 3) {
+    message.style.display = "block";
+    song.play();
+  }
+});
+
+// Balloon logic
+balloon.addEventListener("click", () => {
+  balloonClicks++;
+  if (balloonClicks === 3) {
+    startConfetti();
+    spawnBalloons();
+  }
+});
+
+// Floating balloons
+function spawnBalloons() {
+  for (let i = 0; i < 10; i++) {
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.animationDuration = (5 + Math.random() * 5) + "s";
+    b.textContent = "🎈";
+    document.body.appendChild(b);
+  }
+}
+
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function startConfetti() {
+  for (let i = 0; i < 150; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 6 + 2,
+      speed: Math.random() * 3 + 2
+    });
+  }
+  animate();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pieces.forEach(p => {
+    p.y += p.speed;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  });
+  requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
+Write to Orpha Mae Jimenez
